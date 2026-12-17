@@ -1,7 +1,7 @@
 # Task Calendar — интерактивный календарь задач
 Курсовая работа. Backend — чистые Java-сервлеты (Servlet API 4.0) под Apache
 Tomcat 9, сборка Maven, упаковка `war`, Java 17. Без Spring и других
-web-фреймворков. Общий контракт проекта — [docs/CONTEXT.md](docs/CONTEXT.md).
+web-фреймворков.
 ## Быстрый запуск (скрипт)
 Tomcat 9, Maven и локальный кластер PostgreSQL лежат в `.tools/`, поэтому
 достаточно одной команды:
