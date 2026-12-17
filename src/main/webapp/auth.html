@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Вход и регистрация — Календарь</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="auth-layout">
+    <div class="card auth-card">
+        <div class="auth-card__brand">
+            <span class="auth-card__brand-mark" aria-hidden="true">К</span>
+            <span>Календарь</span>
+        </div>
+
+        <h1 class="auth-card__title" id="auth-title">Вход</h1>
+        <p class="auth-card__subtitle" id="auth-subtitle">Войдите, чтобы открыть свой календарь.</p>
+
+        <div class="tabs" role="tablist" aria-label="Режим формы">
+            <button type="button" class="tabs__tab" id="tab-login" role="tab"
+                    aria-selected="true" aria-controls="login-form" data-mode="login">Вход</button>
+            <button type="button" class="tabs__tab" id="tab-register" role="tab"
+                    aria-selected="false" aria-controls="register-form" tabindex="-1"
+                    data-mode="register">Регистрация</button>
+        </div>
+
+        <form class="form" id="login-form" role="tabpanel" aria-labelledby="tab-login" novalidate>
+            <div class="field">
+                <label class="field__label" for="login-email">Email</label>
+                <input class="input" type="email" id="login-email" name="email"
+                       autocomplete="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="field">
+                <label class="field__label" for="login-password">Пароль</label>
+                <input class="input" type="password" id="login-password" name="password"
+                       autocomplete="current-password" required>
+            </div>
+
+            <p class="form-message" id="login-success" role="status" hidden></p>
+            <p class="form-error" id="login-error" role="alert" hidden></p>
+
+            <div class="form__actions">
+                <button type="submit" class="btn btn--primary btn--block" id="login-submit">Войти</button>
+            </div>
+
+            <p class="form__footer">Нет аккаунта? <a href="#register" id="login-to-register">Зарегистрироваться</a></p>
+        </form>
+
+        <form class="form" id="register-form" role="tabpanel" aria-labelledby="tab-register" novalidate hidden>
+            <div class="field">
+                <label class="field__label" for="register-email">Email</label>
+                <input class="input" type="email" id="register-email" name="email"
+                       autocomplete="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="field">
+                <label class="field__label" for="register-password">Пароль</label>
+                <input class="input" type="password" id="register-password" name="password"
+                       autocomplete="new-password" minlength="8" required>
+                <span class="field__hint">Минимум 8 символов.</span>
+            </div>
+
+            <div class="field">
+                <label class="field__label" for="register-password-confirm">Подтверждение пароля</label>
+                <input class="input" type="password" id="register-password-confirm" name="passwordConfirm"
+                       autocomplete="new-password" minlength="8" required>
+            </div>
+
+            <p class="form-error" id="register-error" role="alert" hidden></p>
+
+            <div class="form__actions">
+                <button type="submit" class="btn btn--primary btn--block" id="register-submit">Зарегистрироваться</button>
+            </div>
+
+            <p class="form__footer">Уже есть аккаунт? <a href="#login" id="register-to-login">Войти</a></p>
+        </form>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

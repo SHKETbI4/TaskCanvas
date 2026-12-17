@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Календарь</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="sidebar__brand">
+            <span class="sidebar__brand-mark" aria-hidden="true">К</span>
+            <span>Календарь</span>
+        </div>
+
+        <section class="sidebar__section" aria-labelledby="categories-title">
+            <h2 class="sidebar__section-title" id="categories-title">Категории</h2>
+            <!-- Переключатели категорий добавляет Task 06 после GET /api/categories -->
+            <div id="category-filters" class="sidebar__filters"></div>
+        </section>
+
+        <div class="sidebar__footer">
+            <div class="user-summary">
+                <span class="user-summary__label">Вы вошли как</span>
+                <span class="user-summary__email" id="current-user-email">…</span>
+            </div>
+            <button type="button" class="btn btn--ghost btn--block" id="logout-button">Выйти</button>
+            <p class="form-error" id="logout-error" role="alert" hidden></p>
+        </div>
+    </aside>
+
+    <div class="calendar-area">
+        <!-- Навигацию по неделям и недельную сетку добавляет Task 06 -->
+        <main id="calendar-root"></main>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<!-- taskModal.js объявляет window.openCreateTaskModal/openEditTaskModal до
+     инициализации calendar.js, чтобы календарь не подставлял заглушки. -->
+<script src="js/taskModal.js"></script>
+<script src="js/calendar.js"></script>
+<script src="js/reminders.js"></script>
+</body>
+</html>

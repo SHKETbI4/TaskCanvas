@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Календарь — проверка сессии</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page--centered">
+
+<section class="session-check" aria-live="polite">
+    <p class="session-check__text" id="session-status">Проверяем сессию…</p>
+</section>
+
+<script src="js/api.js"></script>
+<script>
+    (function () {
+        'use strict';
+
+        var status = document.getElementById('session-status');
+
+        function showError(message) {
+            status.className = 'session-check__error';
+            status.textContent = message;
+        }
+
+        apiGet('/auth/me')
+            .then(function () {
+                window.location.replace('calendar.html');
+            })
+            .catch(function (error) {
+                if (error.status === 401) {
+                    window.location.replace('auth.html');
+                    return;
+                }
+                showError('Не удалось связаться с сервером. Обновите страницу.');
+            });
+    })();
+</script>
+</body>
+</html>
